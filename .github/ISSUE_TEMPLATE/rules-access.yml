@@ -1,5 +1,5 @@
 name: Rules pack access request
-description: Ask for access to the full sixteen-domain rules pack.
+description: Ask for access to the full eighteen-domain rules pack.
 labels: ["rules-access"]
 body:
   - type: markdown
