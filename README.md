@@ -26,7 +26,7 @@ understand the framework first.
 **Three complete rule domains ship in this repository**, ready to run: data modelling,
 testing strategy and presenting data, 54 rules with their full source citations, in
 [examples/taster-rules/](examples/taster-rules/). You can run a real audit right now with
-no sign-up; the full sixteen-domain, 260-rule pack is available on request
+no sign-up; the full eighteen-domain, 286-rule pack is available on request
 ([Rules access](#rules-access)).
 
 **Need a walk through?** There is a [free interactive walkthrough →](https://rod.lunt.au/tools/engineering-audit-training/) that takes you from a bare
@@ -315,7 +315,7 @@ with the user**. That is stated as an invariant rather than an architecture: sub
 where the host has them, serial read-and-discard satisfies it where the host does not, which is
 what keeps one skill shippable on more than one assistant.
 
-Ten of the sixteen domains are design-time by their own `Load this when:` statements, so most of
+Ten of the first sixteen domains are design-time by their own `Load this when:` statements, so most of
 the pack was already pointed at the moment before the code, with nothing to deliver it there.
 
 It never starts a run. It calls `list_domains` and `get_domain` only, both of which work with no
@@ -487,28 +487,31 @@ in `tests/fixture_pack`, not a real audit against a real repository.
 
 ## The rules
 
-The author's rules pack covers sixteen decision domains, 260 rules in all, each rule
-carrying a cited source, a volatility tier and a verification date, and each domain proven
-against a real system before it is trusted:
+The author's rules pack covers eighteen decision domains, 286 rules in all, each rule
+carrying a cited source, a volatility tier and a verification date. The first sixteen domains
+were each proven against a real system before being trusted; d17 and d18 are drafts whose
+proving runs are pending:
 
 | # | Domain | Rules | Fires when you are... |
 |---|---|---|---|
 | d01 | Designing a Data Model | 15 | modelling entities, choosing keys, constraints, normalising, writing DDL or migrations |
 | d02 | Eliciting and Specifying Requirements | 16 | deciding what to build, writing requirements or user stories, checking the right problem is being solved |
 | d03 | Modelling Structure and Behaviour Before Building | 15 | deciding what to diagram before coding, drawing or reviewing FMC/UML/SysML models |
-| d04 | Structuring Code and Applying Design Patterns | 14 | designing classes or modules, weighing a design pattern, choosing data structures or error handling |
+| d04 | Structuring Code and Applying Design Patterns | 13 | designing classes or modules, weighing a design pattern, choosing data structures or error handling |
 | d05 | Choosing What to Test and How Much | 18 | choosing test levels and coverage, weighing testing against risk, planning load or soak tests and CI gates |
 | d06 | Structuring a Repo, Branches and CI/CD | 15 | structuring a repository, writing CI/CD workflows, handling automation credentials, cutting releases |
 | d07 | Handling Untrusted Input and Secure Coding | 16 | writing code untrusted input can reach: forms, auth flows, credentials, sessions |
 | d08 | Threat Modelling and Security Risk Decision-Making | 15 | running a risk assessment, threat-modelling a system, prioritising vulnerabilities, justifying a control |
 | d09 | Responding When Something Breaks in Production | 16 | writing incident response plans, defining recovery objectives, running post-incident reviews |
-| d10 | Designing APIs and Service Contracts | 14 | creating or extending an HTTP API, choosing verbs and status codes, versioning or deprecating an interface |
-| d11 | Choosing Architecture and Deployment Topology | 16 | picking an application architecture, deciding VM/container/serverless topology, planning scaling and rollout |
+| d10 | Designing APIs and Service Contracts | 16 | creating or extending an HTTP API, choosing verbs and status codes, versioning or deprecating an interface |
+| d11 | Choosing Architecture and Deployment Topology | 17 | picking an application architecture, deciding VM/container/serverless topology, planning scaling and rollout |
 | d12 | Making an Ethical or Professional Judgement Call | 17 | facing pressure to cut a corner, decisions affecting users or the public, handling personal data |
 | d13 | Estimating and Pricing Work | 16 | scoping work before quoting, choosing estimation methods, setting contingency, defending an estimate |
 | d14 | Fault Diagnosis of a Running System | 19 | investigating an outage, a slow or wrong-answering service, or an intermittent bug |
 | d15 | Interface Design and Prototyping | 17 | laying out a screen, designing a form, writing button and error copy, deciding confirmation vs undo |
 | d16 | Presenting Data for Decisions | 21 | putting a number, chart or table in front of somebody who has to decide something |
+| d17 | Coding Standards and Commenting | 12 | writing or reviewing a comment, a docstring or a name for anything in code |
+| d18 | Safety-Critical Coding Discipline | 12 | writing, reviewing or auditing unattended or costly-to-fail Python, shell or C: loop and wait bounds, unbounded growth, swallowed errors, zero-warning gates |
 
 ### Try it right now: the taster pack
 
